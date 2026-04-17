@@ -8,21 +8,6 @@
 누구나 자신의 건강 상태를 쉽게 기록하고, 복용 중인 약의 성분 충돌 여부를 AI 기반으로 실시간 분석할 수 있습니다.
 
 
-## 💡 서비스 개요
-
-
-| 항목 | 내용 |
-|------|------|
-| **서비스명** | Mediforme (메디포미) |
-| **핵심 기능** | 약물 인식 / 복약 일정 관리 / 성분 충돌 경고 / 건강 상태 기록 / 챗봇 / 사용자별 통계 요약 |
-| **사용 기술 스택** | Spring Boot, JPA, Spring Security, MapStruct, GCP Vision API, OpenAI API |
-| **인프라** | AWS EC2, RDS, S3, VPC Subnet, NAT Instance |
-| **테스트 환경** | JUnit5, Spring Boot Test, MockMvc 기반 컨트롤러 테스트 |
-| **AI 기능** | Google Cloud Vision 기반 약물 OCR |
-| **사용자 중심 기능** | 시각 장애인을 위한 카메라 기반 약물 탐색 및 피드백 기능 |
-
----
-
 ## 📖 백엔드 위키 목차
 
 ### 서비스
