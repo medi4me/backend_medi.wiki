@@ -1,83 +1,7 @@
 # 4-3. 시퀀스 다이어그램
 
-주요 플로우 3종. 개별 플로우 상세는 각 의사결정 페이지 참조.
 
-## (a) 인증 — 로그인 / 로그아웃 / 토큰 재발급
-
-### 로그인
-
-```mermaid
-sequenceDiagram
-    participant C as Client
-    participant AC as AuthController
-    participant AS as AuthService
-    participant UR as UserRepository
-    participant PE as PasswordEncoder
-    participant JP as JwtTokenProvider
-    participant RDS as Redis
-
-    C->>AC: POST /auth/login (loginId, password)
-    AC->>AS: login()
-    AS->>UR: findByUserLoginId
-    UR-->>AS: User
-    AS->>PE: matches(raw, hash)
-    PE-->>AS: true
-    AS->>JP: createAccessToken + createRefreshToken
-    JP-->>AS: {access, refresh}
-    AS->>RDS: saveRefreshToken(loginId, refresh)
-    AS-->>AC: TokenResponse
-    AC-->>C: 200 ApiResponse<{access, refresh}>
-```
-
-### 로그아웃
-
-```mermaid
-sequenceDiagram
-    participant C as Client
-    participant F as JwtAuthFilter
-    participant AC as AuthController
-    participant AS as AuthService
-    participant BL as TokenBlacklistService
-    participant RDS as Redis
-
-    C->>F: POST /auth/logout (Bearer access)
-    F->>F: validate access token
-    F->>AC: forward
-    AC->>AS: logout(access)
-    AS->>BL: addToBlacklist(access)
-    BL->>RDS: SET blacklist:access (TTL=exp)
-    AS->>RDS: deleteRefreshToken(loginId)
-    AS-->>AC: ok
-    AC-->>C: 200 COMMON200
-```
-
-### 토큰 재발급
-
-```mermaid
-sequenceDiagram
-    participant C as Client
-    participant AC as AuthController
-    participant AS as AuthService
-    participant RDS as Redis
-    participant JP as JwtTokenProvider
-
-    C->>AC: POST /auth/reissue (refresh)
-    AC->>AS: reissue(refresh)
-    AS->>JP: validate refresh
-    AS->>RDS: getRefreshToken(loginId)
-    RDS-->>AS: stored refresh
-    AS->>AS: 비교 일치 확인
-    AS->>JP: createAccessToken + createRefreshToken
-    AS->>RDS: saveRefreshToken(loginId, new refresh)
-    AS-->>AC: {new access, new refresh}
-    AC-->>C: 200
-```
-
-상세: [[5-4. Observability 도입|Decision-04-Observability]] 에서 메트릭 관찰 방식 참고.
-
----
-
-## (b) 카메라 → OCR → 검색
+## 카메라 → OCR → 검색
 
 ```mermaid
 sequenceDiagram
@@ -123,7 +47,7 @@ sequenceDiagram
 
 ---
 
-## (d) 상호작용 체크 + 도메인 이벤트
+## 상호작용 체크 + 도메인 이벤트
 
 ```mermaid
 sequenceDiagram
