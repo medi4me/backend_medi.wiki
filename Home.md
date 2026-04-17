@@ -28,7 +28,7 @@
 ### 서비스
 - [[1. 서비스 개요|Service-Overview]]
 - [[2. 기술 스택|Tech-Stack]]
-- [[3. 도메인 설명|Domain]]
+- [[3. 도메인 구조|Domain]]
 
 ### 아키텍처
 - [[4. 아키텍처 개요|Architecture]]
