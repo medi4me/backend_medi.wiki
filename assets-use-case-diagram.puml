@@ -1,0 +1,89 @@
+@startuml
+left to right direction
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+
+actor "일반 사용자\n(User)" as User
+actor "관리자\n(Admin)" as Admin
+
+rectangle "Mediforme System" {
+  package "인증" {
+    usecase "UC-01 회원가입" as UC01
+    usecase "UC-02 로그인" as UC02
+    usecase "UC-03 로그아웃" as UC03
+    usecase "UC-04 토큰 재발급" as UC04
+    usecase "UC-05 비밀번호 재설정" as UC05
+    usecase "UC-06 회원 탈퇴" as UC06
+  }
+  package "약물 인식·검색" {
+    usecase "UC-10 카메라로 약 인식" as UC10
+    usecase "UC-11 이름으로 약 검색" as UC11
+    usecase "UC-12 약 상세 정보 조회" as UC12
+  }
+  package "복약 관리" {
+    usecase "UC-20 내 약 등록" as UC20
+    usecase "UC-21 내 약 수정" as UC21
+    usecase "UC-22 내 약 삭제" as UC22
+    usecase "UC-23 알람 ON/OFF" as UC23
+    usecase "UC-24 복용 체크" as UC24
+  }
+  package "상호작용" {
+    usecase "UC-30 신약-기존약\n상호작용 확인" as UC30
+  }
+  package "상태 일지" {
+    usecase "UC-40 일일 상태 기록" as UC40
+    usecase "UC-41 일일 상태 조회" as UC41
+    usecase "UC-42 주간 요약 조회" as UC42
+    usecase "UC-43 상태 수정·삭제" as UC43
+  }
+  package "챗봇" {
+    usecase "UC-50 자연어 질의\n(Phase B)" as UC50
+  }
+  package "관리자" {
+    usecase "UC-60 사용자 조회" as UC60
+  }
+}
+
+actor "GCP Vision" as Vision
+actor "MFDS / openFDA /\nRxNorm" as SearchAPI
+actor "OpenAI +\n벡터 DB" as OpenAI
+
+User --> UC01
+User --> UC02
+User --> UC03
+User --> UC04
+User --> UC05
+User --> UC06
+
+User --> UC10
+User --> UC11
+User --> UC12
+
+User --> UC20
+User --> UC21
+User --> UC22
+User --> UC23
+User --> UC24
+
+User --> UC30
+
+User --> UC40
+User --> UC41
+User --> UC42
+User --> UC43
+
+User --> UC50
+
+Admin --> UC60
+
+UC10 ..> Vision : uses
+UC11 ..> SearchAPI : uses
+UC12 ..> SearchAPI : uses
+UC50 ..> OpenAI : uses
+
+UC10 ..> UC11 : <<include>>
+UC11 <.. UC12 : <<extend>>
+UC20 ..> UC30 : <<include>>
+UC50 <.. UC12 : <<extend>>
+
+@enduml

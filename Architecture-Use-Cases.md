@@ -10,9 +10,9 @@
 
 ## 유스케이스 다이어그램
 
-<!-- TODO: draw.io 또는 Excalidraw 로 작성한 다이어그램 업로드 후 아래 URL 교체 -->
+![유스케이스 다이어그램](assets-use-case-diagram.png)
 
-![유스케이스 다이어그램](업로드_이미지_URL)
+> 원본 PlantUML 소스: [`assets-use-case-diagram.puml`](assets-use-case-diagram.puml) — 수정 후 재생성 방법은 하단 참조
 
 ## 유스케이스 목록
 
@@ -72,13 +72,20 @@
 - UC-20 (내 약 등록) **&lt;&lt;include&gt;&gt;** UC-30 (상호작용 체크): 등록 시 자동 수행
 - UC-50 (챗봇 질의) **&lt;&lt;extend&gt;&gt;** UC-12 (상세 조회): 상세 보다가 질문으로 이어짐
 
-## 다이어그램 작성 가이드
+## 다이어그램 소스·재생성
 
-draw.io / Excalidraw 에서:
+소스: [`assets-use-case-diagram.puml`](assets-use-case-diagram.puml) (PlantUML)
 
-1. 좌측: 액터 아이콘 (User, Admin)
-2. 중앙: 시스템 경계 박스 내부에 유스케이스 타원
-3. 우측: 외부 시스템 액터 (MFDS, openFDA, RxNorm, GCP Vision, OpenAI)
-4. 관계:
-   - 실선: 액터 ↔ 유스케이스 연결
-   - 점선 `&lt;&lt;include&gt;&gt;` / `&lt;&lt;extend&gt;&gt;`: 유스케이스 간 관계
+재생성 방법:
+
+```bash
+# PlantUML 공용 서버로 렌더링
+HEX=$(xxd -p assets-use-case-diagram.puml | tr -d '\n')
+curl -o assets-use-case-diagram.png "http://www.plantuml.com/plantuml/png/~h${HEX}"
+```
+
+또는 로컬에 `plantuml.jar` 설치 후:
+
+```bash
+java -jar plantuml.jar assets-use-case-diagram.puml
+```
