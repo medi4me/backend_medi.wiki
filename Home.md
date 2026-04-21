@@ -27,3 +27,4 @@
 - [[5-3. 검색 성능 고도화 (Phase A)|5.3-기술-의사결정-(Decisions)-‐-검색-성능-고도화]]
 - [[5-4. Observability 도입|5.4-기술-의사결정-(Decisions)-‐-Observability-도입]]
 - [[5-5. 테스트 피라미드 구축|5.5-기술-의사결정-(Decisions)-‐-테스트-피라미드-구축]]
+- [[5-6. Chatbot RAG 도입 설계 (Phase B)|5.6-기술-의사결정-(Decisions)-‐-Chatbot-RAG-도입-설계]]
